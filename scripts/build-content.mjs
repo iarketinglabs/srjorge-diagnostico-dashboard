@@ -72,7 +72,11 @@ function loadConfig(configPath) {
     checkStatus(stage.estadoAtual, `roadmap ${stage.id}`);
     for (const item of stage.detalhes ?? []) checkStatus(item.status, `roadmap ${stage.id}`);
   }
-  for (const payment of config.pagamentos ?? []) checkStatus(payment.status, "pagamentos");
+  const stageIds = new Set(config.roadmap.map((s) => s.id));
+  for (const payment of config.pagamentos ?? []) {
+    checkStatus(payment.status, "pagamentos");
+    if (!stageIds.has(payment.etapa)) fail(`pagamentos: etapa "${payment.etapa}" não existe no roadmap.`);
+  }
   return {
     roadmap: config.roadmap,
     statusSnapshot: config.statusSnapshot,

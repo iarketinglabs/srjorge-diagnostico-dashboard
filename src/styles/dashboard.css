@@ -214,11 +214,10 @@
 /* Pagamentos: bloco à parte do roadmap, com contorno tracejado e tom neutro,
    para não ser lido como etapa do projeto. */
 .roadmap-finance {
-  flex-basis: 100%;
+  margin-top: 16px;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
+  flex-direction: column;
+  gap: 8px;
   border: 1.5px dashed var(--gunmetal-700);
   border-radius: 10px;
   padding: 8px 14px;

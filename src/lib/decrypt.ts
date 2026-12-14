@@ -42,8 +42,9 @@ export type StatusSnapshot = {
   bloqueios: string[];
 };
 
-// Pagamento: fica num bloco à parte do roadmap, porque não é andamento do projeto.
+// Pagamento: aparece dentro da etapa em que vence, em bloco à parte do andamento.
 export type PaymentItem = {
+  etapa: string;
   status: RoadmapItemStatus;
   parcela: string;
   valor: string;

@@ -20,7 +20,7 @@ O push para `main` dispara o deploy automático (GitHub Actions → GitHub Pages
 
 ## Roadmap, pagamentos e documentos internos
 
-- Roadmap, pagamentos e status não ficam no código. Vêm do arquivo passado em `--config`, que fica **fora** deste repositório. Ele tem `roadmap` (etapas, com `detalhes`), `pagamentos` (bloco à parte, porque não é andamento do projeto) e `statusSnapshot`. Cada status aceita só `done`, `in-progress` ou `pending`; o build recusa qualquer outro valor.
+- Roadmap, pagamentos e status não ficam no código. Vêm do arquivo passado em `--config`, que fica **fora** deste repositório. Ele tem `roadmap` (etapas, com `detalhes`), `pagamentos` (cada um com a `etapa` em que vence; aparece dentro dessa etapa, em bloco separado do andamento) e `statusSnapshot`. Cada status aceita só `done`, `in-progress` ou `pending`; o build recusa qualquer outro valor.
 - Documentos de uso interno não entram no painel. A marca vale se aparecer nas 12 primeiras linhas do arquivo: `Visibilidade: interna` ou `Não enviar à cliente`.
 - Arquivos cujo nome começa com `readme`, `lacunas`, `roteiros-coleta` ou `perguntas-pendentes` continuam ocultos.
 - Não versionar o arquivo de configuração. O `.gitignore` cobre `src/content/`, mas não ele.

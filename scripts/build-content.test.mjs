@@ -37,7 +37,7 @@ function writeConfig(dir) {
         proximosPassos: [],
         bloqueios: [],
       },
-      pagamentos: [{ status: "done", parcela: "1ª parcela", valor: "€ 1.160", nota: "Paga" }],
+      pagamentos: [{ etapa: "etapa-1", status: "done", parcela: "1ª parcela", valor: "€ 1.160", nota: "Paga" }],
     }),
     "utf8",
   );
@@ -181,6 +181,31 @@ test("rejects a config with an invalid status", () => {
 
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /status "feito" inválido/);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+});
+
+test("rejects a payment linked to a stage that does not exist", () => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "srjorge-dashboard-content-"));
+  const sourceDir = path.join(tempDir, "diagnostico");
+  const configFile = path.join(tempDir, "config.json");
+  const outputFile = path.join(tempDir, "content.json");
+
+  try {
+    fs.mkdirSync(sourceDir, { recursive: true });
+    const config = JSON.parse(fs.readFileSync(writeConfig(tempDir), "utf8"));
+    config.pagamentos = [{ etapa: "etapa-9", status: "pending", parcela: "x", valor: "y", nota: "z" }];
+    fs.writeFileSync(configFile, JSON.stringify(config), "utf8");
+
+    const result = spawnSync(
+      process.execPath,
+      [buildScript, "--src", sourceDir, "--config", configFile, "--out", outputFile],
+      { encoding: "utf8" },
+    );
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /etapa "etapa-9" não existe/);
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }

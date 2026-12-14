@@ -55,9 +55,9 @@ function Checklist({ items }: { items: RoadmapItem[] }) {
   );
 }
 
-// Pagamentos ficam fora do roadmap: não são etapa do projeto, por isso têm
-// contorno próprio e rótulo explícito.
-function PaymentsStrip({ items }: { items: PaymentItem[] }) {
+// Pagamentos ficam dentro da etapa em que vencem, em bloco separado do andamento:
+// contorno próprio, rótulo explícito e sem os ícones da checklist.
+function PaymentsBlock({ items }: { items: PaymentItem[] }) {
   if (items.length === 0) return null;
   return (
     <aside className="roadmap-finance" aria-label="Pagamentos, à parte do andamento do projeto">
@@ -136,8 +136,6 @@ export function RoadmapHeader({
             </button>
           )}
         </div>
-
-        <PaymentsStrip items={pagamentos} />
       </div>
 
       {validationOpen && (
@@ -161,6 +159,7 @@ export function RoadmapHeader({
             </p>
             <h3 className="font-label roadmap-drawer-subtitle">O que já foi feito / está pendente</h3>
             <Checklist items={active.detalhes} />
+            <PaymentsBlock items={pagamentos.filter((p) => p.etapa === active.id)} />
           </div>
         </div>
       )}
