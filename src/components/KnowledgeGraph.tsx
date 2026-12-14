@@ -281,7 +281,7 @@ export function KnowledgeGraph({ tree, selectedPath, onSelectFile, focusRequest 
             width={canvasSize}
             height={canvasSize}
             role="img"
-            aria-label="Mapa da base de conhecimento do diagnóstico"
+            aria-label="Mapa da base de documentação"
           >
             <g transform={`translate(${halfSize}, ${halfSize})`}>
               {nodes.map((n) => {
@@ -303,7 +303,7 @@ export function KnowledgeGraph({ tree, selectedPath, onSelectFile, focusRequest 
                 className={`graph-root ${selectedPath ? "graph-root--glow" : ""}`}
               />
               <text x={CENTER.x} y={CENTER.y + 4} textAnchor="middle" className="graph-root-label">
-                Diagnóstico
+                Documentação
               </text>
               {nodes.map((n) => {
                 const isFolder = n.node.type === "folder";
@@ -345,7 +345,7 @@ export function KnowledgeGraph({ tree, selectedPath, onSelectFile, focusRequest 
         <p className="graph-legend-title">Legenda</p>
         <div className="graph-legend-item">
           <span className="graph-legend-dot graph-legend-dot--root" />
-          Diagnóstico (raiz)
+          Documentação (raiz)
         </div>
         <div className="graph-legend-item">
           <span className="graph-legend-dot graph-legend-dot--folder" />
