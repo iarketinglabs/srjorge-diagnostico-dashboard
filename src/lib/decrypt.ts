@@ -42,10 +42,19 @@ export type StatusSnapshot = {
   bloqueios: string[];
 };
 
+// Pagamento: fica num bloco à parte do roadmap, porque não é andamento do projeto.
+export type PaymentItem = {
+  status: RoadmapItemStatus;
+  parcela: string;
+  valor: string;
+  nota: string;
+};
+
 export type DashboardContent = {
   generatedAt: string;
   roadmap: RoadmapStage[];
   statusSnapshot: StatusSnapshot;
+  pagamentos?: PaymentItem[];
   docs: { tree: ContentTreeNode; files: ContentFile[] };
 };
 

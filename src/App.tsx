@@ -119,6 +119,7 @@ export default function App() {
         <RoadmapHeader
           roadmap={content.roadmap}
           statusSnapshot={content.statusSnapshot}
+          pagamentos={content.pagamentos ?? []}
           currentUser={currentUser}
           onChangeUser={() => {
             clearCurrentUser();

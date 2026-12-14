@@ -211,6 +211,47 @@
   animation: roadmap-liquid-flow 2.4s linear infinite, roadmap-cherenkov 3.4s ease-in-out infinite;
 }
 
+/* Pagamentos: bloco à parte do roadmap, com contorno tracejado e tom neutro,
+   para não ser lido como etapa do projeto. */
+.roadmap-finance {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  border: 1.5px dashed var(--gunmetal-700);
+  border-radius: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+}
+
+.roadmap-finance-title { margin: 0; font-size: 0.72rem; text-transform: uppercase; color: var(--gunmetal-700); }
+
+.roadmap-finance-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.roadmap-finance-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+
+.roadmap-finance-state {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border: 1px solid var(--gunmetal-700);
+  border-radius: 999px;
+}
+
+.roadmap-finance-item--done .roadmap-finance-state { background: var(--ciano-soft); }
+.roadmap-finance-item--pending .roadmap-finance-state { background: var(--creme-200); }
+.roadmap-finance-valor { font-weight: 700; }
+.roadmap-finance-nota { color: var(--gunmetal-700); }
+
 @keyframes roadmap-liquid-flow {
   from { background-position: 0 0, 0 0; }
   to { background-position: -36px 0, 0 0; }

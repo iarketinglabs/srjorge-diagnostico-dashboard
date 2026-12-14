@@ -1,15 +1,15 @@
-# Painel de Diagnóstico — Sr. Jorge
+# Painel de acompanhamento — Sr. Jorge
 
-Painel de acompanhamento do diagnóstico estratégico de IA da Sr. Jorge. Vite + React + TypeScript, publicado no GitHub Pages, protegido por senha com criptografia AES-256-GCM no cliente (o conteúdo só existe em texto plano depois de decifrado no navegador com a senha correta — o repositório nunca contém o conteúdo em texto plano).
+Painel de acompanhamento da Sr. Jorge: diagnóstico estratégico de IA e projeto Hubbl-E. Vite + React + TypeScript, publicado no GitHub Pages, protegido por senha com criptografia AES-256-GCM no cliente (o conteúdo só existe em texto plano depois de decifrado no navegador com a senha correta — o repositório nunca contém o conteúdo em texto plano).
 
 ## Atualizar o conteúdo
 
-O conteúdo (documentação de diagnóstico + roadmap + status) é gerado a partir da pasta `executions/src/diagnostico` do repositório de trabalho do cliente. Este repositório **não contém** essa pasta — apenas o blob já criptografado (`public/data.enc`).
+O conteúdo (documentação, roadmap, pagamentos e status) é gerado a partir da pasta `executions/src/diagnostico` do repositório de trabalho do cliente. Este repositório **não contém** essa pasta — apenas o blob já criptografado (`public/data.enc`).
 
 Sempre que a documentação de diagnóstico mudar, rodar localmente (fora deste repo, a partir de uma máquina com acesso à pasta do cliente):
 
 ```bash
-node scripts/build-content.mjs --src "<caminho para executions/src/diagnostico>" --out src/content/content.json
+node scripts/build-content.mjs --src "<caminho para executions/src/diagnostico>" --config "<arquivo de configuração, fora deste repositório>" --out src/content/content.json
 DASHBOARD_PASSWORD="<senha>" node scripts/encrypt-content.mjs
 git add public/data.enc
 git commit -m "chore: atualiza conteúdo do diagnóstico"
@@ -17,6 +17,13 @@ git push
 ```
 
 O push para `main` dispara o deploy automático (GitHub Actions → GitHub Pages).
+
+## Roadmap, pagamentos e documentos internos
+
+- Roadmap, pagamentos e status não ficam no código. Vêm do arquivo passado em `--config`, que fica **fora** deste repositório. Ele tem `roadmap` (etapas, com `detalhes`), `pagamentos` (bloco à parte, porque não é andamento do projeto) e `statusSnapshot`. Cada status aceita só `done`, `in-progress` ou `pending`; o build recusa qualquer outro valor.
+- Documentos de uso interno não entram no painel. A marca vale se aparecer nas 12 primeiras linhas do arquivo: `Visibilidade: interna` ou `Não enviar à cliente`.
+- Arquivos cujo nome começa com `readme`, `lacunas`, `roteiros-coleta` ou `perguntas-pendentes` continuam ocultos.
+- Não versionar o arquivo de configuração. O `.gitignore` cobre `src/content/`, mas não ele.
 
 ## Edições feitas no site
 
@@ -35,7 +42,7 @@ Depois, faça commit no repositório SrJorge e regenere o conteúdo como na seç
 
 ```bash
 npm install
-node scripts/build-content.mjs --src "<caminho>" --out src/content/content.json
+node scripts/build-content.mjs --src "<caminho>" --config "<arquivo de configuração>" --out src/content/content.json
 DASHBOARD_PASSWORD="<senha>" node scripts/encrypt-content.mjs
 npm run dev
 ```

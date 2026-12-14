@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ContentFile } from "../lib/decrypt";
-import type { RoadmapItem, RoadmapItemStatus, RoadmapStage, StatusSnapshot } from "../lib/decrypt";
+import type { PaymentItem, RoadmapItem, RoadmapItemStatus, RoadmapStage, StatusSnapshot } from "../lib/decrypt";
 import { initials, type UserName } from "../lib/user";
 import { ValidationPanel } from "./ValidationPanel";
 import logoUrl from "../assets/logos/logo-atomica-preta-sem-fundo.png";
@@ -8,6 +8,7 @@ import logoUrl from "../assets/logos/logo-atomica-preta-sem-fundo.png";
 type Props = {
   roadmap: RoadmapStage[];
   statusSnapshot: StatusSnapshot;
+  pagamentos: PaymentItem[];
   currentUser: UserName | null;
   onChangeUser: () => void;
   files: ContentFile[];
@@ -54,7 +55,36 @@ function Checklist({ items }: { items: RoadmapItem[] }) {
   );
 }
 
-export function RoadmapHeader({ roadmap, statusSnapshot, currentUser, onChangeUser, files, onNavigate }: Props) {
+// Pagamentos ficam fora do roadmap: não são etapa do projeto, por isso têm
+// contorno próprio e rótulo explícito.
+function PaymentsStrip({ items }: { items: PaymentItem[] }) {
+  if (items.length === 0) return null;
+  return (
+    <aside className="roadmap-finance" aria-label="Pagamentos, à parte do andamento do projeto">
+      <p className="font-label roadmap-finance-title">Pagamentos · à parte do andamento do projeto</p>
+      <ul className="roadmap-finance-items">
+        {items.map((p, idx) => (
+          <li key={idx} className={`roadmap-finance-item roadmap-finance-item--${p.status}`}>
+            <span className="roadmap-finance-state">{STATE_LABEL[p.status]}</span>
+            <span className="roadmap-finance-parcela">{p.parcela}</span>
+            <span className="roadmap-finance-valor">{p.valor}</span>
+            <span className="roadmap-finance-nota">{p.nota}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
+export function RoadmapHeader({
+  roadmap,
+  statusSnapshot,
+  pagamentos,
+  currentUser,
+  onChangeUser,
+  files,
+  onNavigate,
+}: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [validationOpen, setValidationOpen] = useState(false);
   const active = roadmap.find((s) => s.id === openId) ?? null;
@@ -65,12 +95,12 @@ export function RoadmapHeader({ roadmap, statusSnapshot, currentUser, onChangeUs
         <div className="roadmap-brand">
           <img src={logoUrl} alt="Atomica" className="brand-mark" />
           <div>
-            <p className="font-label roadmap-brand-title">Diagnóstico Sr. Jorge</p>
+            <p className="font-label roadmap-brand-title">Hubbl-E · Sr. Jorge</p>
             <p className="roadmap-brand-sub">{statusSnapshot.faseGateAtual}</p>
           </div>
         </div>
 
-        <ol className="roadmap-track" aria-label="Roadmap do diagnóstico">
+        <ol className="roadmap-track" aria-label="Roadmap do projeto">
           {roadmap.map((stage, i) => (
             <li key={stage.id} className="roadmap-node-wrap">
               <button
@@ -106,6 +136,8 @@ export function RoadmapHeader({ roadmap, statusSnapshot, currentUser, onChangeUs
             </button>
           )}
         </div>
+
+        <PaymentsStrip items={pagamentos} />
       </div>
 
       {validationOpen && (
@@ -119,7 +151,7 @@ export function RoadmapHeader({ roadmap, statusSnapshot, currentUser, onChangeUs
               ×
             </button>
             <p className="eyebrow">
-              Fase {active.numero} · {active.semanas}
+              Etapa {active.numero} · {active.semanas}
             </p>
             <h2 className="font-display roadmap-drawer-title">{active.nome}</h2>
             <span className={`roadmap-pill roadmap-pill--${active.estadoAtual}`}>{STATE_LABEL[active.estadoAtual]}</span>
